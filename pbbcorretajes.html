@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBB Corretajes | Servicios de Corretaje Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D08A;
+    --gold-dark: #9A6F2A;
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E42;
+    --navy-light: #264360;
+    --cream: #F8F5EE;
+    --cream-dark: #EDE9DF;
+    --text-main: #1A1A1A;
+    --text-muted: #5A5A5A;
+    --white: #FFFFFF;
+    --shadow: 0 8px 40px rgba(0,0,0,0.12);
+    --shadow-sm: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-main);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13, 27, 42, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+
+  .logo-text span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 100%;
+    height: 1px;
+    background: var(--gold);
+    transition: right 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { right: 0; }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    padding: 9px 22px;
+    border-radius: 4px;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    transition: background 0.2s ease !important;
+  }
+
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  #inicio {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(38,67,96,0.5) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 120px 5% 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 24px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    line-height: 1.1;
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 2px solid var(--gold);
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(201,168,76,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-weight: 400;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid rgba(255,255,255,0.25);
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+
+  .stat-item {
+    background: rgba(13,27,42,0.8);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+  }
+
+  /* Hero right: floating card visual */
+  .hero-visual {
+    position: relative;
+    height: 420px;
+  }
+
+  .card-float {
+    position: absolute;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    padding: 24px;
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .card-float:nth-child(1) {
+    top: 0; left: 0; right: 60px;
+    animation-delay: 0s;
+  }
+
+  .card-float:nth-child(2) {
+    bottom: 40px; right: 0; left: 60px;
+    animation-delay: 1.5s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .card-label {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .card-detail {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  .card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin-top: 12px;
+  }
+
+  .card-tag {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  /* ── SECTION DEFAULTS ── */
+  section { padding: 100px 5%; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+
+  .section-title span { color: var(--gold-dark); }
+
+  .section-subtitle {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 540px;
+    line-height: 1.75;
+  }
+
+  .divider-gold {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px 0;
+  }
+
+  /* ── SERVICIOS ── */
+  #servicios { background: var(--cream); }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .services-header .section-subtitle { margin: 0 auto; }
+  .services-header .divider-gold { margin: 20px auto; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 36px 28px;
+    border: 1px solid var(--cream-dark);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: transparent;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.06));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+
+  .service-card h3 {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  .service-link {
+    font-size: 13px;
+    color: var(--gold-dark);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+
+  .service-link:hover { gap: 10px; }
+
+  /* ── NOSOTROS ── */
+  #nosotros { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 460px;
+  }
+
+  .about-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 75%;
+    height: 80%;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    opacity: 0.3;
+    letter-spacing: -4px;
+    overflow: hidden;
+  }
+
+  .about-img-main::after {
+    content: 'PBB';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.15;
+    letter-spacing: -8px;
+    color: var(--gold);
+  }
+
+  .about-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%;
+    height: 50%;
+    background: var(--gold);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .about-accent-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .about-accent-text {
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 500;
+    opacity: 0.75;
+    text-align: center;
+    padding: 0 16px;
+    line-height: 1.4;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    font-size: 15.5px;
+    line-height: 1.85;
+    margin-bottom: 20px;
+  }
+
+  .about-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .value-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .value-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .value-item strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .value-item span {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── PROCESO ── */
+  #proceso { background: var(--navy); }
+
+  .proceso-header { text-align: center; margin-bottom: 64px; }
+  .proceso-header .section-title { color: var(--white); }
+  .proceso-header .section-subtitle { color: rgba(255,255,255,0.55); margin: 0 auto; }
+  .proceso-header .divider-gold { margin: 20px auto; }
+  .proceso-header .section-tag { color: var(--gold-light); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 36px; left: 12.5%;
+    width: 75%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), rgba(201,168,76,0.3), rgba(201,168,76,0.3), transparent);
+    z-index: 0;
+  }
+
+  .step-item {
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 72px;
+    height: 72px;
+    background: var(--navy-mid);
+    border: 2px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .step-item:hover .step-num {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+    transform: scale(1.1);
+  }
+
+  .step-item h4 {
+    font-size: 16px;
+    color: var(--white);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .step-item p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+  }
+
+  /* ── PROPIEDADES ── */
+  #propiedades { background: var(--cream); }
+
+  .props-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+  }
+
+  .props-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .prop-card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--cream-dark);
+    transition: all 0.3s;
+  }
+
+  .prop-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  .prop-img {
+    height: 200px;
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prop-img::after {
+    content: attr(data-type);
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    position: absolute;
+    bottom: 16px; left: 20px;
+  }
+
+  .prop-img svg {
+    opacity: 0.15;
+  }
+
+  .prop-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .prop-info { padding: 22px; }
+
+  .prop-type {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .prop-info h3 {
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .prop-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .prop-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    font-weight: 600;
+    padding-top: 14px;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .prop-price small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* ── TESTIMONIOS ── */
+  #testimonios { background: var(--white); }
+
+  .testi-header { text-align: center; margin-bottom: 60px; }
+  .testi-header .divider-gold { margin: 20px auto; }
+  .testi-header .section-subtitle { margin: 0 auto; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testi-card {
+    padding: 32px;
+    background: var(--cream);
+    border-radius: 10px;
+    border: 1px solid var(--cream-dark);
+    position: relative;
+  }
+
+  .testi-stars {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .testi-text {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testi-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .testi-avatar.navy { background: var(--navy); color: var(--gold); }
+  .testi-avatar.gold { background: var(--gold); color: var(--navy); }
+  .testi-avatar.light { background: var(--navy-light); color: var(--white); }
+
+  .testi-name {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--navy);
+  }
+
+  .testi-role { font-size: 12px; color: var(--text-muted); }
+
+  .testi-quote {
+    position: absolute;
+    top: 20px; right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    color: var(--gold);
+    opacity: 0.12;
+    line-height: 1;
+  }
+
+  /* ── CONTACTO ── */
+  #contacto { background: var(--navy); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info .section-title { color: var(--white); }
+  .contact-info .section-tag { color: var(--gold-light); }
+  .contact-info .divider-gold { margin-bottom: 32px; }
+
+  .contact-info p {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 36px;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .contact-item-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-item-text strong {
+    display: block;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .contact-item-text span {
+    color: rgba(255,255,255,0.5);
+    font-size: 13.5px;
+  }
+
+  /* Form */
+  .contact-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 12px;
+    padding: 40px;
+  }
+
+  .contact-form h3 {
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .form-group select option { background: var(--navy); color: var(--white); }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+
+  .form-submit:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(201,168,76,0.25);
+  }
+
+  #form-success {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color: var(--gold);
+    font-size: 15px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070F1A;
+    padding: 60px 5% 32px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    color: rgba(255,255,255,0.4);
+    font-size: 14px;
+    line-height: 1.75;
+    margin-top: 16px;
+    max-width: 280px;
+  }
+
+  .footer-col h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-col ul a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 13.5px;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+
+  .social-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* WhatsApp flotante */
+  .wa-float {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 200;
+    background: #25D366;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+    text-decoration: none;
+    font-size: 26px;
+    transition: all 0.2s;
+    animation: wobble 3s ease-in-out 2s infinite;
+  }
+
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 32px rgba(37,211,102,0.5);
+  }
+
+  @keyframes wobble {
+    0%, 90%, 100% { transform: rotate(0deg); }
+    92% { transform: rotate(-10deg); }
+    96% { transform: rotate(10deg); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    .hero-content { grid-template-columns: 1fr; gap: 48px; padding-top: 100px; }
+    .hero-visual { display: none; }
+    .hero-stats { grid-template-columns: repeat(3, 1fr); }
+
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .steps-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .steps-grid::before { display: none; }
+    .props-grid { grid-template-columns: 1fr 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 72px 5%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .props-grid { grid-template-columns: 1fr; }
+    .props-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr; }
+  }
+
+  /* ── ANIMACIONES ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">
+    <div class="logo-mark">PBB</div>
+    <span class="logo-text">PBB <span>Corretajes</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#proceso">¿Cómo trabajamos?</a></li>
+    <li><a href="#propiedades">Propiedades</a></li>
+    <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+  </ul>
+  <div class="nav-hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content container">
+    <div>
+      <div class="hero-badge">Corretaje de Confianza</div>
+      <h1 class="hero-title">
+        Su propiedad,<br>
+        <em>nuestra prioridad</em>
+      </h1>
+      <p class="hero-desc">
+        En PBB Corretajes conectamos vendedores y compradores con honestidad, experiencia y resultados concretos. Operamos en la Región del Biobío con compromiso profesional.
+      </p>
+      <div class="hero-actions">
+        <a href="#servicios" class="btn-primary">Ver servicios</a>
+        <a href="#contacto" class="btn-outline">Hablar con un corredor</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">+150</span>
+          <span class="stat-label">Propiedades vendidas</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">10+</span>
+          <span class="stat-label">Años de experiencia</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">98%</span>
+          <span class="stat-label">Clientes satisfechos</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card-float">
+        <div class="card-label">Destacada</div>
+        <div class="card-title">Casa en Los Ángeles</div>
+        <div class="card-detail">4 dorm · 2 baños · 180 m²<br>Barrio tranquilo, todos los servicios</div>
+        <div class="card-price">UF 3.850</div>
+        <div class="card-tag">Disponible</div>
+      </div>
+      <div class="card-float">
+        <div class="card-label">Nueva publicación</div>
+        <div class="card-title">Depto. en Concepción</div>
+        <div class="card-detail">2 dorm · 1 baño · 65 m²<br>Piso 8, vista panorámica al mar</div>
+        <div class="card-price">UF 2.200</div>
+        <div class="card-tag">Arriendo disponible</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="container">
+    <div class="services-header fade-in">
+      <span class="section-tag">¿Qué hacemos?</span>
+      <h2 class="section-title">Nuestros <span>servicios</span></h2>
+      <div class="divider-gold"></div>
+      <p class="section-subtitle">Acompañamos cada etapa de su operación inmobiliaria con asesoría personalizada y total transparencia.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in delay-1">
+        <div class="service-icon">🏠</div>
+        <h3>Compra y Venta</h3>
+        <p>Gestión integral para vendedores y compradores. Valorización, difusión estratégica, coordinación de visitas y cierre seguro de negocios.</p>
+        <a href="#contacto" class="service-link">Solicitar asesoría →</a>
+      </div>
+      <div class="service-card fade-in delay-2">
+        <div class="service-icon">🔑</div>
+        <h3>Arriendo de Propiedades</h3>
+        <p>Administración de arriendos residenciales y comerciales. Búsqueda de arrendatarios, contratos, control de pagos y mantención.</p>
+        <a href="#contacto" class="service-link">Consultar disponibilidad →</a>
+      </div>
+      <div class="service-card fade-in delay-3">
+        <div class="service-icon">📋</div>
+        <h3>Tasación y Avalúo</h3>
+        <p>Informes técnicos de valor de mercado para propiedades urbanas y rurales. Respaldo profesional para decisiones informadas.</p>
+        <a href="#contacto" class="service-link">Tasar mi propiedad →</a>
+      </div>
+      <div class="service-card fade-in delay-1">
+        <div class="service-icon">⚖️</div>
+        <h3>Asesoría Legal</h3>
+        <p>Revisión de documentación, estudio de títulos, coordinación con notarías y conservadores. Operaciones sin sorpresas legales.</p>
+        <a href="#contacto" class="service-link">Consultar →</a>
+      </div>
+      <div class="service-card fade-in delay-2">
+        <div class="service-icon">🏢</div>
+        <h3>Propiedades Comerciales</h3>
+        <p>Locales, oficinas y bodegas en arriendo y venta. Conocemos el mercado de la Región del Biobío para ubicar el negocio ideal.</p>
+        <a href="#contacto" class="service-link">Ver opciones →</a>
+      </div>
+      <div class="service-card fade-in delay-3">
+        <div class="service-icon">🌾</div>
+        <h3>Propiedades Rurales</h3>
+        <p>Campos, parcelas y terrenos agrícolas. Experiencia en el manejo de operaciones fuera de los radios urbanos con pleno respaldo.</p>
+        <a href="#contacto" class="service-link">Explorar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual fade-in">
+        <div class="about-img-main"></div>
+        <div class="about-accent">
+          <span class="about-accent-num">10+</span>
+          <span class="about-accent-text">Años operando en el Biobío</span>
+        </div>
+      </div>
+      <div class="about-text fade-in delay-2">
+        <span class="section-tag">Quiénes somos</span>
+        <h2 class="section-title">PBB <span>Corretajes</span></h2>
+        <div class="divider-gold"></div>
+        <p>Somos una empresa de corretaje de propiedades con amplia trayectoria en la Región del Biobío. Nuestro equipo de profesionales combina experiencia local, ética de trabajo y vocación de servicio para acompañar a nuestros clientes en cada decisión.</p>
+        <p>Trabajamos con honestidad y cercanía, asegurándonos de que cada transacción sea clara, justa y beneficiosa para todas las partes involucradas.</p>
+        <div class="about-values">
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <strong>Transparencia</strong>
+              <span>Sin letra chica ni costos ocultos</span>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <strong>Compromiso</strong>
+              <span>Cada cliente es único para nosotros</span>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <strong>Conocimiento local</strong>
+              <span>Expertos en el mercado regional</span>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <strong>Respaldo legal</strong>
+              <span>Operaciones protegidas y seguras</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="container">
+    <div class="proceso-header fade-in">
+      <span class="section-tag">Proceso simple</span>
+      <h2 class="section-title">¿Cómo trabajamos?</h2>
+      <div class="divider-gold"></div>
+      <p class="section-subtitle">Un proceso claro y ordenado para que su experiencia sea fluida desde el primer contacto hasta el cierre.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item fade-in delay-1">
+        <div class="step-num">01</div>
+        <h4>Consulta inicial</h4>
+        <p>Conversamos sobre sus necesidades, objetivos y tiempos para trazar la estrategia adecuada.</p>
+      </div>
+      <div class="step-item fade-in delay-2">
+        <div class="step-num">02</div>
+        <h4>Tasación y plan</h4>
+        <p>Valoramos la propiedad y definimos el plan de marketing o búsqueda según el caso.</p>
+      </div>
+      <div class="step-item fade-in delay-3">
+        <div class="step-num">03</div>
+        <h4>Difusión y visitas</h4>
+        <p>Publicamos en los canales adecuados, coordinamos visitas y filtramos interesados serios.</p>
+      </div>
+      <div class="step-item fade-in delay-4">
+        <div class="step-num">04</div>
+        <h4>Cierre y escritura</h4>
+        <p>Apoyamos en negociación, promesa, escrituración y entrega. Sin descuidar ningún detalle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPIEDADES -->
+<section id="propiedades">
+  <div class="container">
+    <div class="props-header fade-in">
+      <div>
+        <span class="section-tag">Portafolio</span>
+        <h2 class="section-title">Propiedades <span>destacadas</span></h2>
+      </div>
+      <a href="#contacto" class="btn-primary">Ver todas →</a>
+    </div>
+    <div class="props-grid">
+      <div class="prop-card fade-in delay-1">
+        <div class="prop-img" data-type="Residencial">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <path d="M10 35L40 10L70 35V70H50V50H30V70H10V35Z" fill="white"/>
+          </svg>
+          <span class="prop-badge">Venta</span>
+        </div>
+        <div class="prop-info">
+          <p class="prop-type">Casa · Los Ángeles</p>
+          <h3>Sector Las Quintas</h3>
+          <div class="prop-meta">
+            <span>🛏 4 dorm</span>
+            <span>🚿 3 baños</span>
+            <span>📐 220 m²</span>
+          </div>
+          <div class="prop-price">UF 4.200 <small>aprox. CLP 168M</small></div>
+        </div>
+      </div>
+      <div class="prop-card fade-in delay-2">
+        <div class="prop-img" data-type="Departamento">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <rect x="15" y="10" width="50" height="60" fill="white"/>
+            <rect x="22" y="18" width="10" height="10" fill="#0D1B2A"/>
+            <rect x="38" y="18" width="10" height="10" fill="#0D1B2A"/>
+            <rect x="22" y="35" width="10" height="10" fill="#0D1B2A"/>
+            <rect x="38" y="35" width="10" height="10" fill="#0D1B2A"/>
+          </svg>
+          <span class="prop-badge">Arriendo</span>
+        </div>
+        <div class="prop-info">
+          <p class="prop-type">Depto. · Concepción</p>
+          <h3>Centro, piso alto</h3>
+          <div class="prop-meta">
+            <span>🛏 2 dorm</span>
+            <span>🚿 1 baño</span>
+            <span>📐 68 m²</span>
+          </div>
+          <div class="prop-price">UF 18 <small>mensual</small></div>
+        </div>
+      </div>
+      <div class="prop-card fade-in delay-3">
+        <div class="prop-img" data-type="Parcela">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <path d="M5 60Q20 20 40 30Q60 40 75 10V65H5V60Z" fill="white" opacity="0.9"/>
+            <circle cx="60" cy="18" r="8" fill="white" opacity="0.5"/>
+          </svg>
+          <span class="prop-badge">Venta</span>
+        </div>
+        <div class="prop-info">
+          <p class="prop-type">Parcela · Santa Bárbara</p>
+          <h3>Entorno natural privilegiado</h3>
+          <div class="prop-meta">
+            <span>🌲 5.000 m²</span>
+            <span>💧 Agua propia</span>
+          </div>
+          <div class="prop-price">UF 900 <small>aprox. CLP 36M</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="container">
+    <div class="testi-header fade-in">
+      <span class="section-tag">Opiniones</span>
+      <h2 class="section-title">Lo que dicen <span>nuestros clientes</span></h2>
+      <div class="divider-gold"></div>
+      <p class="section-subtitle">La confianza de quienes nos eligen es nuestra mejor carta de presentación.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-in delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Vendí mi casa en menos de dos meses y al precio que esperaba. El equipo de PBB estuvo presente en cada paso, eso genera una tranquilidad enorme."</p>
+        <div class="testi-author">
+          <div class="testi-avatar navy">MV</div>
+          <div>
+            <p class="testi-name">María Valenzuela</p>
+            <p class="testi-role">Vendedora · Los Ángeles</p>
+          </div>
+        </div>
+        <div class="testi-quote">"</div>
+      </div>
+      <div class="testi-card fade-in delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Buscaba un departamento en arriendo y en una semana ya tenía las llaves. Muy profesionales, sin letra chica y con total disposición para atenderme."</p>
+        <div class="testi-author">
+          <div class="testi-avatar gold">CR</div>
+          <div>
+            <p class="testi-name">Carlos Rojas</p>
+            <p class="testi-role">Arrendatario · Concepción</p>
+          </div>
+        </div>
+        <div class="testi-quote">"</div>
+      </div>
+      <div class="testi-card fade-in delay-3">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"La tasación fue muy precisa y el proceso de compra fue impecable. Llevan años en el mercado local y se nota. Los recomendaría sin dudarlo."</p>
+        <div class="testi-author">
+          <div class="testi-avatar light">AL</div>
+          <div>
+            <p class="testi-name">Ana Lizama</p>
+            <p class="testi-role">Compradora · Santa Bárbara</p>
+          </div>
+        </div>
+        <div class="testi-quote">"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <span class="section-tag">Contáctenos</span>
+        <h2 class="section-title">Hablemos de <span>su propiedad</span></h2>
+        <div class="divider-gold"></div>
+        <p>Estamos disponibles para responder sus consultas y agendar una reunión sin costo. No postergue sus decisiones inmobiliarias.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <strong>Ubicación</strong>
+              <span>Los Ángeles, Región del Biobío</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <strong>Teléfono / WhatsApp</strong>
+              <span>+56 9 XXXX XXXX</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <strong>Correo electrónico</strong>
+              <span>contacto@pbbcorretajes.cl</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div class="contact-item-text">
+              <strong>Horario de atención</strong>
+              <span>Lun–Vie 9:00–18:30 · Sáb 10:00–13:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form fade-in delay-2">
+        <h3>Envíenos un mensaje</h3>
+        <div id="form-fields">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" placeholder="Su nombre completo" id="f-nombre">
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" placeholder="+56 9 ..." id="f-tel">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" placeholder="correo@ejemplo.cl" id="f-email">
+          </div>
+          <div class="form-group">
+            <label>Tipo de consulta</label>
+            <select id="f-tipo">
+              <option value="">Seleccione una opción</option>
+              <option>Quiero vender mi propiedad</option>
+              <option>Quiero comprar una propiedad</option>
+              <option>Busco arriendo</option>
+              <option>Tengo propiedad en arriendo</option>
+              <option>Solicitar tasación</option>
+              <option>Otra consulta</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensaje</label>
+            <textarea placeholder="Cuéntenos sobre su propiedad o necesidad..." id="f-msg"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Enviar mensaje →</button>
+        </div>
+        <div id="form-success">
+          ✅ ¡Mensaje recibido! Le contactaremos a la brevedad.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#inicio" class="nav-logo" style="text-decoration:none;">
+        <div class="logo-mark">PBB</div>
+        <span class="logo-text" style="font-size:18px;">PBB <span>Corretajes</span></span>
+      </a>
+      <p>Empresa de corretaje de propiedades con presencia en la Región del Biobío. Profesionalismo y honestidad en cada transacción.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="#servicios">Compra y venta</a></li>
+        <li><a href="#servicios">Arriendos</a></li>
+        <li><a href="#servicios">Tasaciones</a></li>
+        <li><a href="#servicios">Asesoría legal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#nosotros">Quiénes somos</a></li>
+        <li><a href="#proceso">Cómo trabajamos</a></li>
+        <li><a href="#propiedades">Propiedades</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="#contacto">Enviar mensaje</a></li>
+        <li><a href="https://wa.me/56900000000">WhatsApp</a></li>
+        <li><a href="mailto:contacto@pbbcorretajes.cl">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PBB Corretajes · Región del Biobío, Chile</p>
+    <div class="footer-social">
+      <a href="#" class="social-btn">in</a>
+      <a href="#" class="social-btn">ig</a>
+      <a href="#" class="social-btn">fb</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/56900000000?text=Hola%2C%20me%20interesa%20consultar%20sobre%20sus%20servicios" class="wa-float" title="Contactar por WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Nav transparencia scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(7,15,26,0.98)';
+    } else {
+      nav.style.background = 'rgba(13,27,42,0.97)';
+    }
+  });
+
+  // Mobile menu toggle
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    const links = document.querySelector('.nav-links');
+    if (menuOpen) {
+      links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:rgba(7,15,26,0.98);padding:24px 5%;gap:20px;border-bottom:1px solid rgba(201,168,76,0.15);z-index:99;';
+    } else {
+      links.style.cssText = '';
+    }
+  }
+
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      if (menuOpen) toggleMenu();
+    });
+  });
+
+  // Form submit
+  function submitForm() {
+    const nombre = document.getElementById('f-nombre').value;
+    const email = document.getElementById('f-email').value;
+    if (!nombre || !email) {
+      alert('Por favor complete su nombre y correo electrónico.');
+      return;
+    }
+    document.getElementById('form-fields').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+</script>
+</body>
+</html>
